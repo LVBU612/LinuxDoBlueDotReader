@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux.do 蓝点阅读助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="head">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <div class="title">Linux.do 蓝点阅读助手</div>
+        <div class="sub">蓝点消失才计数 · v1.7.0</div>
+      </div>
+    </header>
+    <section class="card">
+      <div class="state-line">
+        <span id="stateDot" class="dot" aria-hidden="true"></span>
+        <strong id="stateTitle">正在检查当前页面…</strong>
+      </div>
+      <div id="detail" class="detail"></div>
+    </section>
+    <div class="actions">
+      <button id="showPanel" class="btn primary" type="button">显示悬浮面板</button>
+      <button id="refreshPage" class="btn secondary" type="button">刷新当前页</button>
+    </div>
+    <div class="links">
+      <a href="https://linux.do/unread" target="_blank" rel="noreferrer">打开未读列表</a>
+      <span>悬浮面板会在 Linux.do 各页面右下角出现</span>
+    </div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
