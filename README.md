@@ -20,7 +20,7 @@
 - **工具栏弹窗**（扩展版）：点工具栏图标可查看当前状态、显示 / 隐藏悬浮面板、刷新当前页。
 - **只统计真正消失的蓝点**：基于站点已读标记，不把原本已读的楼层算作进度。
 - **遇限流会等待，不硬刷**：长时间没有进度会自动刷新；收到 429 会暂停并等待 `Retry-After`；遇到 Cloudflare 验证会停下提示人工完成，不会自动绕过 CAPTCHA。
-- **不收集任何数据**：只在 Linux.do 域名下工作，没有统计、埋点或数据上传。
+- **不收集任何数据**：只在 Linux.do 域名下工作，没有统计、埋点或数据上传，详见 [隐私说明](PRIVACY.md)。
 
 ---
 
@@ -102,7 +102,7 @@ Retry-After: 84815（示例，单位秒，可能接近 24 小时）
 
 ## 🛠 源码与目录结构
 
-完整源码见每个 Release 附带的 `LinuxDoBlueDotReader-版本号-source.zip`：
+完整源码就在本仓库中，每个 Release 也附带 `LinuxDoBlueDotReader-版本号-source.zip` 打包副本：
 
 ```
 edge-extension/                   Edge / Chrome 扩展（Manifest V3）
@@ -110,11 +110,13 @@ edge-extension/                   Edge / Chrome 扩展（Manifest V3）
   ├─ background.js                后台：UA 轮换规则、补注入、工具栏弹窗
   ├─ content.js                   内容脚本：阅读逻辑与悬浮面板
   ├─ popup.html / popup.css / popup.js
-  └─ icons/                       工具栏与扩展图标
+  └─ icons/                       工具栏与扩展图标（16 / 32 / 48 / 128）
 linuxdo-blue-dot-reader.user.js   用户脚本版（GreasyFork）
 tests/test-background.mjs         后台逻辑测试：node tests/test-background.mjs
-README.md / GREASYFORK.md / LICENSE (MIT)
+README.md / GREASYFORK.md / PRIVACY.md / LICENSE (MIT)
 ```
+
+想自行构建扩展：直接加载本仓库中的 `edge-extension/` 文件夹即可（无需先解压 Release 压缩包）。
 
 ---
 
