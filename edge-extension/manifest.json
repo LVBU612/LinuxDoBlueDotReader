@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Linux.do 蓝点阅读助手",
+  "version": "1.7.0",
+  "description": "在 Linux.do 主页/帖子页显示悬浮面板；主页启动时自动打开最新未读帖子，读完自动切换，未读清空时自动刷新“最新”页，并在阅读计时请求上轮换 User-Agent。",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "storage",
+    "webRequest",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://linux.do/*",
+    "https://www.linux.do/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Linux.do 蓝点阅读助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://linux.do/*",
+        "https://www.linux.do/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
