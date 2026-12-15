@@ -1,21 +1,21 @@
 # Linux.do 蓝点阅读助手
 
-一个用于 Linux.do 的 Edge 扩展：按站点已读标记消除未读蓝点，读完一个帖子后自动切换到下一个未读帖子，并跳过没有蓝点的楼层。主页和未读列表也会显示悬浮面板，从那里启动时会自动打开最新未读帖子。
+一个用于 Linux.do 的 Edge / Chrome 扩展：按站点已读标记消除未读蓝点，读完一个帖子后自动切换到下一个未读帖子，并跳过没有蓝点的楼层。主页和未读列表也会显示悬浮面板，从那里启动时会自动打开最新未读帖子。
 
-English: **Linux.do Blue Dot Reader** — an Edge extension and userscript that auto-reads unread posts, switches to new topics, refreshes the Latest page when nothing is left, and provides a floating reading dashboard.
+English: **Linux.do Blue Dot Reader** — a Chromium extension (Edge / Chrome) and userscript that auto-reads unread posts, switches to new topics, refreshes the Latest page when nothing is left, and provides a floating reading dashboard.
 
 ## 从 GitHub 安装完整版（推荐）
 
-完整版是 **Edge 扩展**，包含全部功能，包括阅读计时请求 UA 轮换、工具栏弹窗和后台自动补注入；不需要先安装油猴脚本。
+完整版是 **Edge / Chrome 扩展**，包含全部功能，包括阅读计时请求 UA 轮换、工具栏弹窗和后台自动补注入；不需要先安装油猴脚本。Chrome 和 Edge 使用同一个扩展包。
 
 1. 打开 [Releases](https://github.com/LVBU612/LinuxDoBlueDotReader/releases/latest)，下载 `LinuxDoBlueDotReader-1.7.0-extension.zip`。
 2. 解压到一个文件夹。
-3. 在 Edge 打开 `edge://extensions`，开启开发人员模式，点击“加载解压缩的扩展”，选择解压出的文件夹（里面应有 `manifest.json`）。
+3. 打开 `edge://extensions`（Edge）或 `chrome://extensions`（Chrome），开启开发人员模式，点击“加载解压缩的扩展”，选择解压出的文件夹（里面应有 `manifest.json`）。
 4. 打开 Linux.do 页面，右下角会出现悬浮面板。
 
-如果只想使用用户脚本（不限 Edge，也可在 Firefox 等浏览器用 Tampermonkey/Violentmonkey），可安装 [GreasyFork 版本](https://greasyfork.org/zh-CN/scripts/610997-linux-do-%E8%93%9D%E7%82%B9%E9%98%85%E8%AF%BB%E5%8A%A9%E6%89%8B)。**不要同时启用用户脚本和扩展**，以免出现两个面板和重复请求。
+GreasyFork 上的[用户脚本版](https://greasyfork.org/zh-CN/scripts/610997-linux-do-%E8%93%9D%E7%82%B9%E9%98%85%E8%AF%BB%E5%8A%A9%E6%89%8B)可以在 Firefox、Chrome、Edge 等浏览器使用，但**不能自动轮换阅读计时请求的 User-Agent**（浏览器不允许用户脚本修改站点自身请求的这个请求头）。需要 UA 轮换和完整功能，请下载上面的 GitHub 扩展版。**不要同时启用用户脚本和扩展**，以免出现两个面板和重复请求。
 
-## Edge 扩展
+## Edge / Chrome 扩展
 
 在 Edge 打开 `edge://extensions`，开启“开发人员模式”，选择“加载解压缩的扩展”，指向本目录的 `edge-extension` 文件夹。刷新 Linux.do 页面后，右下角会显示面板。
 
