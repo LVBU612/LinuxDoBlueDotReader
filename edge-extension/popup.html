@@ -24,13 +24,13 @@
     </section>
     <section class="card option">
       <label class="option-line" for="uaRotate">
-        <input id="uaRotate" type="checkbox">
+        <input id="uaRotate" type="checkbox" checked>
         <span>
-          <strong>计时请求轮换 User-Agent（实验性）</strong>
-          <em>默认关闭。开启后仅对 POST /topics/timings 轮换 UA，属于规避站点限流，可能违反 Linux.do 规则并带来账号风险，请自行判断。</em>
+          <strong>计时请求轮换 User-Agent（默认开启）</strong>
+          <em>默认开启，完整功能开箱即用：仅对 POST /topics/timings 轮换 UA，用于避开按 UA 分组的限流。不想使用可取消勾选，立即关闭并恢复浏览器原本的 UA。该功能属于规避站点限流，可能违反 Linux.do 规则并带来账号风险，请自行判断。</em>
         </span>
       </label>
-      <div id="uaRotateState" class="option-state">当前：已关闭（使用浏览器原本的 User-Agent）</div>
+      <div id="uaRotateState" class="option-state" data-on="true">当前：已开启（默认，仅对阅读计时请求轮换 User-Agent）</div>
     </section>
     <div class="actions">
       <button id="showPanel" class="btn primary" type="button">显示悬浮面板</button>
