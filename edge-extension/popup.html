@@ -12,7 +12,7 @@
       <span class="logo" aria-hidden="true"></span>
       <div>
         <div class="title">Linux.do 蓝点阅读助手</div>
-        <div class="sub">蓝点消失才计数 · v1.7.0</div>
+        <div class="sub">蓝点消失才计数 · v1.7.2</div>
       </div>
     </header>
     <section class="card">
@@ -21,6 +21,16 @@
         <strong id="stateTitle">正在检查当前页面…</strong>
       </div>
       <div id="detail" class="detail"></div>
+    </section>
+    <section class="card option">
+      <label class="option-line" for="uaRotate">
+        <input id="uaRotate" type="checkbox" checked>
+        <span>
+          <strong>计时请求轮换 User-Agent（默认开启）</strong>
+          <em>默认开启，完整功能开箱即用：仅对 POST /topics/timings 轮换 UA，用于避开按 UA 分组的限流。不想使用可取消勾选，立即关闭并恢复浏览器原本的 UA。该功能属于规避站点限流，可能违反 Linux.do 规则并带来账号风险，请自行判断。</em>
+        </span>
+      </label>
+      <div id="uaRotateState" class="option-state" data-on="true">当前：已开启（默认，仅对阅读计时请求轮换 User-Agent）</div>
     </section>
     <div class="actions">
       <button id="showPanel" class="btn primary" type="button">显示悬浮面板</button>

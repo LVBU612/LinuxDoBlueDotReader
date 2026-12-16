@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Linux.do 蓝点阅读助手",
-  "version": "1.7.0",
-  "description": "在 Linux.do 主页/帖子页显示悬浮面板；主页启动时自动打开最新未读帖子，读完自动切换，未读清空时自动刷新“最新”页，并在阅读计时请求上轮换 User-Agent。",
+  "version": "1.7.2",
+  "description": "在 Linux.do 主页/帖子页显示悬浮面板；主页启动时自动打开最新未读帖子，读完自动切换，未读清空时自动刷新“最新”页，并默认在阅读计时请求上轮换 User-Agent（可在弹窗中关闭）。",
   "permissions": [
     "declarativeNetRequest",
     "declarativeNetRequestWithHostAccess",
