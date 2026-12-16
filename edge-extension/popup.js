@@ -13,13 +13,13 @@ function renderUaOption(enabled) {
   uaRotate.checked = enabled;
   uaRotateState.dataset.on = enabled ? 'true' : 'false';
   uaRotateState.textContent = enabled
-    ? '当前：已开启（仅对阅读计时请求轮换 User-Agent，请遵守站点规则）'
+    ? '当前：已开启（默认，仅对阅读计时请求轮换 User-Agent，请遵守站点规则）'
     : '当前：已关闭（使用浏览器原本的 User-Agent）';
 }
 
 async function initSettings() {
-  const saved = await chrome.storage.local.get({ uaRotate: false });
-  renderUaOption(saved.uaRotate === true);
+  const saved = await chrome.storage.local.get({ uaRotate: true });
+  renderUaOption(saved.uaRotate !== false);
   uaRotate.addEventListener('change', async () => {
     const enabled = uaRotate.checked;
     uaRotate.disabled = true;
