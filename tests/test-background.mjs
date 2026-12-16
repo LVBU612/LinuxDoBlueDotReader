@@ -6,7 +6,8 @@ const source = fs.readFileSync(new URL('../edge-extension/background.js', import
 
 let rules = [];
 let completedListener = null;
-const store = { uaIndex: 0, uaCount: 0 };
+let storageListener = null;
+const store = {};
 const uaHistory = [];
 
 const chrome = {
@@ -18,10 +19,15 @@ const chrome = {
       async set(values) {
         Object.assign(store, values);
       }
+    },
+    onChanged: {
+      addListener(fn) {
+        storageListener = fn;
+      }
     }
   },
   declarativeNetRequest: {
-    async updateDynamicRules({ removeRuleIds, addRules }) {
+    async updateDynamicRules({ removeRuleIds, addRules = [] }) {
       rules = rules.filter(rule => !removeRuleIds.includes(rule.id));
       for (const rule of addRules) {
         rules.push(rule);
@@ -62,17 +68,32 @@ const chrome = {
 vm.runInNewContext(source, { chrome, console, Promise, setTimeout });
 
 const flush = async () => {
-  await new Promise(resolve => setImmediate(resolve));
-  await new Promise(resolve => setImmediate(resolve));
+  for (let i = 0; i < 12; i++) await new Promise(resolve => setImmediate(resolve));
 };
 
+await flush();
+
+// Default: UA rotation is off, no DNR rule is installed.
+assert.equal(rules.length, 0);
+for (let i = 0; i < 25; i++) completedListener({ method: 'POST', statusCode: 200 });
+completedListener({ method: 'POST', statusCode: 429 });
+await flush();
+assert.equal(rules.length, 0);
+assert.equal(store.uaIndex, undefined);
+assert.equal(store.uaCount, undefined);
+
+// Enabling the opt-in setting installs the timing-only rule.
+storageListener({ uaRotate: { oldValue: false, newValue: true } }, 'local');
 await flush();
 assert.equal(rules.length, 1);
 assert.equal(rules[0].action.requestHeaders[0].header, 'user-agent');
 assert.equal(rules[0].condition.urlFilter, '/topics/timings');
 assert.equal(JSON.stringify(rules[0].condition.resourceTypes), JSON.stringify(['xmlhttprequest', 'ping', 'other']));
 const firstUA = uaHistory.at(-1);
+assert.ok(firstUA);
+assert.equal(store.uaCount, 0);
 
+// 19 successful timings do not rotate; the 20th does.
 for (let i = 0; i < 19; i++) completedListener({ method: 'POST', statusCode: 200 });
 await flush();
 assert.equal(store.uaIndex, 0);
@@ -84,4 +105,20 @@ assert.equal(store.uaIndex, 1);
 assert.notEqual(rules[0].action.requestHeaders[0].value, firstUA);
 assert.equal(store.uaCount, 0);
 
-console.log('OK: timing-only DNR rule and 20-request UA rotation');
+// A 429 rotates immediately.
+completedListener({ method: 'POST', statusCode: 429 });
+await flush();
+assert.equal(store.uaIndex, 2);
+
+// Turning it off removes the rule and stops rotating.
+storageListener({ uaRotate: { oldValue: true, newValue: false } }, 'local');
+await flush();
+assert.equal(rules.length, 0);
+assert.equal(store.uaCount, 0);
+completedListener({ method: 'POST', statusCode: 200 });
+completedListener({ method: 'POST', statusCode: 429 });
+await flush();
+assert.equal(rules.length, 0);
+assert.equal(store.uaIndex, 2);
+
+console.log('OK: UA rotation off by default, opt-in timing-only DNR rule, 20-request rotation, disable removes rule');
