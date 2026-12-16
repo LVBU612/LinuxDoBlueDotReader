@@ -8,11 +8,11 @@
 
 ## 数据保存在哪里
 
-所有数据都只保存在你当前浏览器本地（页面用 `localStorage`，扩展设置用 `chrome.storage.local`），包括：
+所有数据都只保存在你当前浏览器本地的 `localStorage` 中，包括：
 
 - 目标数量（默认 2000）与阅读进度；
 - 当前主题与已处理楼层的标记；
-- 少量运行设置（扩展版：是否开启计时请求 UA 轮换，默认开启）。
+- 少量运行设置。
 
 这些数据不会离开你的设备。清除浏览器站点数据或卸载扩展即可删除。
 
@@ -23,7 +23,7 @@
 - 授权说明：
   - `storage`：只在本地保存上述设置与进度。
   - `scripting` / `tabs`：用于在已打开的 Linux.do 页面补注入悬浮面板、提供工具栏弹窗状态。
-  - `declarativeNetRequest` / `declarativeNetRequestWithHostAccess` / `webRequest`：用于阅读计时请求（`POST /topics/timings`）的 User-Agent 轮换（默认开启，可在工具栏弹窗中随时关闭；关闭后扩展会移除规则并停止处理计时请求）。该功能属于规避站点限流，存在合规与账号风险，请自行判断是否保持开启（详见 README 的说明）。
+  - `declarativeNetRequest` / `declarativeNetRequestWithHostAccess` / `webRequest`：仅用于阅读计时请求（`POST /topics/timings`）的 User-Agent 轮换功能（详见 README 的说明；该功能存在合规风险，请自行判断是否启用，可在源码中移除）。
   - `host_permissions`（仅 linux.do）：上述功能需要作用于 Linux.do 页面。
 
 ## 权限变更

@@ -73,48 +73,6 @@ body {
   white-space: pre-wrap;
 }
 
-.option-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  cursor: pointer;
-}
-
-.option-line input {
-  margin: 2px 0 0;
-  width: 14px;
-  height: 14px;
-  flex: 0 0 auto;
-  accent-color: #3b82f6;
-  cursor: pointer;
-}
-
-.option-line strong {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: #dbe8f6;
-}
-
-.option-line em {
-  display: block;
-  margin-top: 3px;
-  font-style: normal;
-  font-size: 11px;
-  line-height: 1.5;
-  color: #8fa6bd;
-}
-
-.option-state {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed rgba(125, 166, 214, .16);
-  font-size: 11px;
-  color: #a9bbce;
-}
-
-.option-state[data-on="true"] { color: #fbbf24; }
-
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;

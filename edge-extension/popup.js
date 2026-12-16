@@ -6,40 +6,6 @@ const detail = document.querySelector('#detail');
 const showPanel = document.querySelector('#showPanel');
 const refreshPage = document.querySelector('#refreshPage');
 
-const uaRotate = document.querySelector('#uaRotate');
-const uaRotateState = document.querySelector('#uaRotateState');
-
-function renderUaOption(enabled) {
-  uaRotate.checked = enabled;
-  uaRotateState.dataset.on = enabled ? 'true' : 'false';
-  uaRotateState.textContent = enabled
-    ? '当前：已开启（默认，仅对阅读计时请求轮换 User-Agent，请遵守站点规则）'
-    : '当前：已关闭（使用浏览器原本的 User-Agent）';
-}
-
-async function initSettings() {
-  const saved = await chrome.storage.local.get({ uaRotate: true });
-  renderUaOption(saved.uaRotate !== false);
-  uaRotate.addEventListener('change', async () => {
-    const enabled = uaRotate.checked;
-    uaRotate.disabled = true;
-    try {
-      await chrome.storage.local.set({ uaRotate: enabled, uaIndex: 0, uaCount: 0 });
-      renderUaOption(enabled);
-    } catch (error) {
-      renderUaOption(!enabled);
-      uaRotateState.textContent = '保存失败：' + error;
-    } finally {
-      uaRotate.disabled = false;
-    }
-  });
-}
-
-initSettings().catch(error => {
-  uaRotate.disabled = true;
-  uaRotateState.textContent = '读取设置失败：' + error;
-});
-
 function setStatus(state, title, text) {
   stateDot.dataset.state = state;
   stateTitle.textContent = title;

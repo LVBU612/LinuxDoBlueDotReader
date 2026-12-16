@@ -2,7 +2,7 @@
 
 把 Linux.do 的蓝点阅读做成一个会自动工作的悬浮面板：自动滚动、自动跳过没有蓝点的楼层、自动切换未读帖子，只在蓝点真正消失时计数。
 
-> **扩展版额外提供**：工具栏弹窗、后台自动补注入，以及默认开启的计时请求 User-Agent 轮换（属于规避站点限流，有合规与账号风险，可在扩展弹窗中随时关闭）。GitHub 完整 **Edge / Chrome 扩展版**：<https://github.com/LVBU612/LinuxDoBlueDotReader/releases/latest>。脚本版只保留核心阅读功能。
+> **想要自动轮换阅读计时请求的 User-Agent？** 用户脚本无法修改站点自己发出的计时请求头；请使用 GitHub 上的完整 **Edge / Chrome 扩展版**：<https://github.com/LVBU612/LinuxDoBlueDotReader/releases/latest>。脚本版只保留核心阅读功能，完整版额外支持 UA 轮换、工具栏弹窗和后台自动补注入。
 
 ## 功能
 
@@ -23,19 +23,12 @@
 
 ## 注意
 
-- GreasyFork 版是 **用户脚本版**，不含 Edge / Chrome 扩展的工具栏弹窗、后台自动补注入和阅读计时请求 User-Agent 轮换（扩展版中该功能默认开启，可在弹窗中关闭）。需要这些完整能力请使用 [GitHub 完整扩展版](https://github.com/LVBU612/LinuxDoBlueDotReader/releases/latest)；不要在用户脚本和扩展之间同时启用，否则可能出现两个面板、重复请求。
+- GreasyFork 版是 **用户脚本版**，不含 Edge / Chrome 扩展的阅读计时请求 User-Agent 轮换、工具栏弹窗和后台自动补注入。需要这些能力请使用 [GitHub 完整扩展版](https://github.com/LVBU612/LinuxDoBlueDotReader/releases/latest)；不要在用户脚本和扩展之间同时启用，否则可能出现两个面板、重复请求。
 - Linux.do 对阅读计时请求有 429 限流；遇到限流请等待或降低频率。本脚本不是无限绕过，也不保证绕过站点限流。
 - 只读取页面上的已读标记和 Linux.do 的接口；不收集/上传账号数据，不代替你发帖、回复或修改站点数据。
 - 使用本脚本可能带来账号/站点风险，请遵守 Linux.do 规则，风险自负。
 
 ## 更新日志
-
-### 1.7.2
-
-- 扩展版：阅读计时请求的 User-Agent 轮换保持**默认开启**，完整功能开箱即用；工具栏弹窗新增开关，可随时关闭 / 重新开启，关闭后立即移除请求头规则并恢复浏览器原本的 UA。
-- 扩展版：工具栏弹窗显示版本号 1.7.2，补充开关状态提示。
-- 同步更新 README、隐私说明中的默认行为与关闭方式说明。
-- 脚本版功能无变化（仍为 1.7.1）。
 
 ### 1.7.1
 
