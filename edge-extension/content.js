@@ -247,7 +247,7 @@
           <span class="ldbr-logo" aria-hidden="true"></span>
           <div class="ldbr-titles">
             <div class="ldbr-title">Linux.do 蓝点阅读助手</div>
-            <div class="ldbr-subtitle">蓝点消失才计数 · v1.7.0</div>
+            <div class="ldbr-subtitle">蓝点消失才计数 · v1.7.2</div>
           </div>
         </div>
         <div class="ldbr-header-actions">
