@@ -1,5 +1,6 @@
-// Optional, opt-in rotation of the User-Agent sent with Discourse's read-timing
-// requests. Disabled by default; the page itself always keeps the browser's own UA.
+// Rotation of the User-Agent sent with Discourse's read-timing requests.
+// Enabled by default (full feature set out of the box); users can turn it off in the
+// toolbar popup. The page itself always keeps the browser's own UA.
 
 const RULE_ID = 7301;
 const ROTATE_AFTER = 20;
@@ -38,7 +39,7 @@ function buildUserAgents() {
 }
 
 const USER_AGENTS = buildUserAgents();
-const DEFAULTS = { uaRotate: false, uaIndex: 0, uaCount: 0 };
+const DEFAULTS = { uaRotate: true, uaIndex: 0, uaCount: 0 };
 let state = { ...DEFAULTS };
 let chain = Promise.resolve();
 
@@ -76,7 +77,7 @@ function syncRule() {
 
 const ready = (async () => {
   const saved = await chrome.storage.local.get(DEFAULTS);
-  state.uaRotate = saved.uaRotate === true;
+  state.uaRotate = saved.uaRotate !== false;
   state.uaIndex = Math.max(0, Number(saved.uaIndex) || 0);
   state.uaCount = Math.max(0, Number(saved.uaCount) || 0);
   await syncRule();
