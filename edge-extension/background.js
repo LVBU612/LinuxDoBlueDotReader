@@ -1,6 +1,5 @@
-// Rotation of the User-Agent sent with Discourse's read-timing requests.
-// Enabled by default (full feature set out of the box); users can turn it off in the
-// toolbar popup. The page itself always keeps the browser's own UA.
+// Rotate only the User-Agent sent with Discourse's read-timing requests.
+// The page itself stays in the user's current browser and keeps its normal UA.
 
 const RULE_ID = 7301;
 const ROTATE_AFTER = 20;
@@ -39,7 +38,7 @@ function buildUserAgents() {
 }
 
 const USER_AGENTS = buildUserAgents();
-const DEFAULTS = { uaRotate: true, uaIndex: 0, uaCount: 0 };
+const DEFAULTS = { uaIndex: 0, uaCount: 0 };
 let state = { ...DEFAULTS };
 let chain = Promise.resolve();
 
@@ -48,9 +47,9 @@ function userAgentFor(index) {
 }
 
 async function installRule(ua) {
-  const update = { removeRuleIds: [RULE_ID] };
-  if (ua) {
-    update.addRules = [
+  await chrome.declarativeNetRequest.updateDynamicRules({
+    removeRuleIds: [RULE_ID],
+    addRules: [
       {
         id: RULE_ID,
         priority: 1,
@@ -66,26 +65,19 @@ async function installRule(ua) {
           resourceTypes: ['xmlhttprequest', 'ping', 'other']
         }
       }
-    ];
-  }
-  await chrome.declarativeNetRequest.updateDynamicRules(update);
-}
-
-function syncRule() {
-  return installRule(state.uaRotate ? userAgentFor(state.uaIndex) : null);
+    ]
+  });
 }
 
 const ready = (async () => {
   const saved = await chrome.storage.local.get(DEFAULTS);
-  state.uaRotate = saved.uaRotate !== false;
   state.uaIndex = Math.max(0, Number(saved.uaIndex) || 0);
   state.uaCount = Math.max(0, Number(saved.uaCount) || 0);
-  await syncRule();
+  await installRule(userAgentFor(state.uaIndex));
 })();
 chain = chain.then(() => ready).catch(error => console.error('[ldbr] UA init error', error));
 
 async function rotate(reason) {
-  if (!state.uaRotate) return;
   state.uaIndex = (state.uaIndex + 1) % USER_AGENTS.length;
   state.uaCount = 0;
   await chrome.storage.local.set({ uaIndex: state.uaIndex, uaCount: state.uaCount });
@@ -94,7 +86,7 @@ async function rotate(reason) {
 }
 
 function handleCompleted(details) {
-  if (details.method !== 'POST' || !state.uaRotate) return;
+  if (details.method !== 'POST') return;
   chain = chain
     .then(async () => {
       if (details.statusCode === 429) {
@@ -114,25 +106,12 @@ function handleCompleted(details) {
 
 chrome.webRequest.onCompleted.addListener(handleCompleted, { urls: TIMING_URLS });
 
-chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName !== 'local' || !changes.uaRotate) return;
-  state.uaRotate = changes.uaRotate.newValue === true;
-  state.uaCount = 0;
-  chain = chain
-    .then(async () => {
-      await chrome.storage.local.set({ uaIndex: state.uaIndex, uaCount: 0 });
-      await syncRule();
-      console.log(`[ldbr] timing UA rotation ${state.uaRotate ? 'enabled' : 'disabled'}`);
-    })
-    .catch(error => console.error('[ldbr] UA setting error', error));
-});
-
 chrome.runtime.onInstalled.addListener(() => {
-  chain = chain.then(() => syncRule()).catch(console.error);
+  chain = chain.then(() => installRule(userAgentFor(state.uaIndex))).catch(console.error);
   injectOpenTopicTabs();
 });
 chrome.runtime.onStartup.addListener(() => {
-  chain = chain.then(() => syncRule()).catch(console.error);
+  chain = chain.then(() => installRule(userAgentFor(state.uaIndex))).catch(console.error);
   setTimeout(injectOpenTopicTabs, 1500);
 });
 
